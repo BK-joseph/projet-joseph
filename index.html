@@ -1,0 +1,148 @@
+<<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transition Énergétique & Ingénierie | Projet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- En-tête / Hero -->
+  <header class="hero">
+    <nav class="navbar">
+      <span class="logo">⚡ EnergyTech</span>
+      <ul class="nav-links">
+        <li><a href="#constat">Le Constat</a></li>
+        <li><a href="#solutions">Solutions d'Ingénierie</a></li>
+        <li><a href="#simulateur">Simulateur</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <span class="badge">Enjeu Mondial & Ingénierie</span>
+      <h1>Décarboner l'énergie sans sacrifier la stabilité des réseaux</h1>
+      <p>L'énergie représente plus de 75 % des émissions mondiales de gaz à effet de serre. Découvrez comment les ingénieurs résolvent le défi de l'intermittence des énergies renouvelables.</p>
+      <a href="#simulateur" class="btn-primary">Tester le simulateur de mix énergétique</a>
+    </div>
+  </header>
+
+  <!-- Section 1 : Le Constat -->
+  <section id="constat" class="section">
+    <h2>1. Le Double Défi Énergétique</h2>
+    <div class="grid-3">
+      <div class="card stat-card">
+        <span class="stat-number">~80 %</span>
+        <h3>Dépendance Fossile</h3>
+        <p>Part de l'énergie primaire mondiale encore issue du pétrole, du charbon et du gaz naturel.</p>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-number">+50 %</span>
+        <h3>Demande Électrique</h3>
+        <p>Augmentation prévue de la demande mondiale d'électricité d'ici 2040 (IA, transport, industrie).</p>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-number">24/7</span>
+        <h3>Le Mur de l'Intermittence</h3>
+        <p>Le solaire et l'éolien dépendent de la météo : sans stockage massif, le réseau risque le black-out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 : Solutions d'Ingénierie (Onglets interactifs) -->
+  <section id="solutions" class="section section-alt">
+    <h2>2. Les Solutions Technologiques</h2>
+    <p class="section-subtitle">Cliquez sur chaque pilier technologique pour analyser son principe et ses défis techniques.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-target="stockage">Stockage Avancé</button>
+      <button class="tab-btn" data-target="hydrogene">Hydrogène Vert</button>
+      <button class="tab-btn" data-target="smartgrid">Smart Grids & IA</button>
+    </div>
+
+    <div class="tab-content active" id="stockage">
+      <div class="solution-box">
+        <div>
+          <h3>Batteries nouvelle génération & STEP</h3>
+          <p><strong>Principe :</strong> Stocker les surplus électriques produits en journée pour les restituer la nuit via des batteries sans métaux rares (Sodium-ion, Fer-air) ou par pompage-turbinage hydraulique (STEP).</p>
+          <ul>
+            <li><strong>Avantage :</strong> Temps de réponse inférieur à la seconde pour stabiliser la fréquence du réseau.</li>
+            <li><strong>Défi d'ingénierie :</strong> Réduire le coût au kWh et la dépendance au lithium et au cobalt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="hydrogene">
+      <div class="solution-box">
+        <div>
+          <h3>Électrolyse et Vecteur Hydrogène ($\text{H}_2$)</h3>
+          <p><strong>Principe :</strong> Utiliser l'électricité renouvelable excédentaire pour casser la molécule d'eau ($\text{H}_2\text{O}$) par électrolyse et produire un gaz stockable sur de longues durées.</p>
+          <ul>
+            <li><strong>Avantage :</strong> Décarbone l'industrie lourde (acier, ciment) et le transport maritime/aérien.</li>
+            <li><strong>Défi d'ingénierie :</strong> Améliorer le rendement global (actuellement ~35-40 % sur le cycle complet) et sécuriser le stockage haute pression.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="smartgrid">
+      <div class="solution-box">
+        <div>
+          <h3>Réseaux Intelligents (Smart Grids)</h3>
+          <p><strong>Principe :</strong> Coupler des capteurs IoT et des algorithmes prédictifs pour ajuster en temps réel la production et la consommation (effacement industriel, recharge bidirectionnelle V2G des véhicules).</p>
+          <ul>
+            <li><strong>Avantage :</strong> Évite de surdimensionner les centrales et réduit les pertes sur les lignes haute tension.</li>
+            <li><strong>Défi d'ingénierie :</strong> Cybersécurité des infrastructures critiques et gestion de millions de nœuds décentralisés.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 : Simulateur Interactif -->
+  <section id="simulateur" class="section">
+    <h2>3. Simulateur : Concevez votre Mix Énergétique</h2>
+    <p class="section-subtitle">Ajustez la part des sources d'énergie pour alimenter une métropole de 1 million d'habitants et observez l'impact technique.</p>
+
+    <div class="simulator-container">
+      <div class="controls">
+        <div class="control-group">
+          <label for="solarRange">Solaire & Éolien : <span id="solarVal">40</span>%</label>
+          <input type="range" id="solarRange" min="0" max="100" value="40">
+        </div>
+        <div class="control-group">
+          <label for="storageRange">Capacité de Stockage (Batteries / $\text{H}_2$) : <span id="storageVal">30</span>%</label>
+          <input type="range" id="storageRange" min="0" max="100" value="30">
+        </div>
+        <div class="control-group">
+          <label for="fossilRange">Centrales Thermiques (Gaz/Charbon) : <span id="fossilVal">40</span>%</label>
+          <input type="range" id="fossilRange" min="0" max="100" value="40">
+        </div>
+      </div>
+
+      <div class="results">
+        <h3>Diagnostic du Réseau</h3>
+        <div class="metric">
+          <span>Émissions de $\text{CO}_2$ :</span>
+          <strong id="co2Output">320 g/kWh</strong>
+        </div>
+        <div class="metric">
+          <span>Stabilité du réseau :</span>
+          <strong id="stabilityOutput">Modérée</strong>
+        </div>
+        <div class="metric">
+          <span>Coût estimé du MWh :</span>
+          <strong id="costOutput">78 €</strong>
+        </div>
+        <p id="advisorMessage" class="advisor-box"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Projet d'ingénierie — Transition Énergétique & Solutions Durables</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
